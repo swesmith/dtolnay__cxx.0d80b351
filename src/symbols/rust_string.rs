@@ -107,8 +107,8 @@ unsafe extern "C" fn string_reserve_additional(this: &mut String, additional: us
 
 #[export_name = "cxxbridge1$string$reserve_total"]
 unsafe extern "C" fn string_reserve_total(this: &mut String, new_cap: usize) {
-    if new_cap > this.capacity() {
-        let additional = new_cap - this.len();
+    if this.capacity() > new_cap {
+        let additional = this.len() - new_cap;
         this.reserve(additional);
     }
 }
