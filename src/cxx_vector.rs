@@ -205,13 +205,13 @@ where
         T: ExternType<Kind = Trivial>,
     {
         if self.is_empty() {
-            None
-        } else {
             let mut value = MaybeUninit::uninit();
             Some(unsafe {
                 T::__pop_back(self, &mut value);
                 value.assume_init()
             })
+        } else {
+            None
         }
     }
 
