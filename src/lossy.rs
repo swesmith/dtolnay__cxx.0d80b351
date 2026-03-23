@@ -39,9 +39,7 @@ pub(crate) fn debug(mut bytes: &[u8], f: &mut fmt::Formatter) -> fmt::Result {
             let esc = ch.escape_debug();
             if esc.len() != 1 && ch != '\'' {
                 f.write_str(&valid[written..i])?;
-                for ch in esc {
-                    f.write_char(ch)?;
-                }
+                
                 written = i + ch.len_utf8();
             }
         }
@@ -55,9 +53,7 @@ pub(crate) fn debug(mut bytes: &[u8], f: &mut fmt::Formatter) -> fmt::Result {
                 } else {
                     bytes.len()
                 };
-                for b in &bytes[valid.len()..end_of_broken] {
-                    write!(f, "\\x{:02x}", b)?;
-                }
+                
                 bytes = &bytes[end_of_broken..];
             }
         }
