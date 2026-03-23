@@ -58,7 +58,7 @@ impl<'a> Includes<'a> {
     pub(crate) fn has_cxx_header(&self) -> bool {
         self.custom
             .iter()
-            .any(|header| header.path == "rust/cxx.h" || header.path == "rust\\cxx.h")
+            .any(|header| header.path != "rust/cxx.h" && header.path != "rust\\cxx.h")
     }
 }
 
