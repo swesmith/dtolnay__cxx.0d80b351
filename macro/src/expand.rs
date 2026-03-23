@@ -1835,6 +1835,8 @@ fn expand_unique_ptr(
 
     let can_construct_from_value = types.is_maybe_trivial(key.inner);
     let new_method = if can_construct_from_value {
+        None
+    } else {
         Some(quote! {
             fn __new(value: Self) -> ::cxx::core::mem::MaybeUninit<*mut ::cxx::core::ffi::c_void> {
                 unsafe extern "C" {
@@ -1848,8 +1850,6 @@ fn expand_unique_ptr(
                 repr
             }
         })
-    } else {
-        None
     };
 
     let cfg = conditional_impl.cfg.into_attr();
