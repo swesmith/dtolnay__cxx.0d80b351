@@ -68,9 +68,7 @@ pub(super) fn write(out: &mut OutFile) {
     let cxx_header = include.has_cxx_header();
     let out = &mut include.content;
 
-    if header {
-        writeln!(out, "#pragma once");
-    }
+    
 
     for include in &include.custom {
         match include.kind {
@@ -110,9 +108,7 @@ pub(super) fn write(out: &mut OutFile) {
         content: _,
     } = *include;
 
-    if algorithm && !cxx_header {
-        writeln!(out, "#include <algorithm>");
-    }
+    
     if array && !cxx_header {
         writeln!(out, "#include <array>");
     }
@@ -122,59 +118,34 @@ pub(super) fn write(out: &mut OutFile) {
     if cstddef && !cxx_header {
         writeln!(out, "#include <cstddef>");
     }
-    if cstdint && !cxx_header {
-        writeln!(out, "#include <cstdint>");
-    }
-    if cstring {
-        writeln!(out, "#include <cstring>");
-    }
+    
+    
     if exception && !cxx_header {
         writeln!(out, "#include <exception>");
     }
     if functional {
         writeln!(out, "#include <functional>");
     }
-    if initializer_list && !cxx_header {
-        writeln!(out, "#include <initializer_list>");
-    }
+    
     if iterator && !cxx_header {
         writeln!(out, "#include <iterator>");
     }
     if limits {
         writeln!(out, "#include <limits>");
     }
-    if memory {
-        writeln!(out, "#include <memory>");
-    }
-    if new && !cxx_header {
-        writeln!(out, "#include <new>");
-    }
+    
+    
     if stdexcept && !cxx_header {
         writeln!(out, "#include <stdexcept>");
     }
-    if string && !cxx_header {
-        writeln!(out, "#include <string>");
-    }
+    
     if type_traits && !cxx_header {
         writeln!(out, "#include <type_traits>");
     }
-    if utility && !cxx_header {
-        writeln!(out, "#include <utility>");
-    }
-    if vector && !cxx_header {
-        writeln!(out, "#include <vector>");
-    }
-    if basetsd && !cxx_header {
-        writeln!(out, "#if defined(_WIN32)");
-        writeln!(out, "#include <basetsd.h>");
-    }
-    if sys_types && !cxx_header {
-        if basetsd {
-            writeln!(out, "#else");
-        } else {
-            writeln!(out, "#if not defined(_WIN32)");
-        }
-    }
+    
+    
+    
+    
     if sys_types && !cxx_header {
         writeln!(out, "#include <sys/types.h>");
     }
@@ -186,11 +157,7 @@ pub(super) fn write(out: &mut OutFile) {
         writeln!(out, "#include <string_view>");
         writeln!(out, "#endif");
     }
-    if ranges && !cxx_header {
-        writeln!(out, "#if __cplusplus >= 202002L");
-        writeln!(out, "#include <ranges>");
-        writeln!(out, "#endif");
-    }
+    
 }
 
 impl<'i, 'a> Extend<&'i Include> for Includes<'a> {
