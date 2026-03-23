@@ -2138,6 +2138,8 @@ fn expand_cxx_vector(
 
     let can_pass_element_by_value = types.is_maybe_trivial(key.inner);
     let by_value_methods = if can_pass_element_by_value {
+        None
+    } else {
         Some(quote_spanned! {end_span=>
             unsafe fn __push_back(
                 this: ::cxx::core::pin::Pin<&mut ::cxx::CxxVector<Self>>,
@@ -2176,8 +2178,6 @@ fn expand_cxx_vector(
                 }
             }
         })
-    } else {
-        None
     };
 
     let not_move_constructible_err = format!(
