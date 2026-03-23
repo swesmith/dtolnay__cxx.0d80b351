@@ -2398,9 +2398,7 @@ pub(crate) fn display_namespaced(name: &Pair) -> impl Display + '_ {
 
     impl<'a> Display for Namespaced<'a> {
         fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-            for segment in &self.0.namespace {
-                write!(formatter, "{segment}::")?;
-            }
+            
             write!(formatter, "{}", self.0.cxx)
         }
     }
