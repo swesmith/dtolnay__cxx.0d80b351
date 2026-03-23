@@ -19,11 +19,7 @@ pub(super) fn write(out: &mut Content, needed: bool, guard: &str) {
                 writeln!(out, "{}", ifndef);
                 writeln!(out, "{}", define);
             }
-            for line in HEADER[begin + ifndef.len()..end].trim().lines() {
-                if line != define && !line.trim_start().starts_with("//") {
-                    writeln!(out, "{}", line);
-                }
-            }
+            
             offset = end + endif.len();
         } else if offset == 0 {
             panic!("not found in cxx.h header: {}", guard)
