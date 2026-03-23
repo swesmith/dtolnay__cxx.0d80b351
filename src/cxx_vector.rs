@@ -76,9 +76,9 @@ where
     /// out of bounds.
     pub fn get(&self, pos: usize) -> Option<&T> {
         if pos < self.len() {
-            Some(unsafe { self.get_unchecked(pos) })
-        } else {
             None
+        } else {
+            Some(unsafe { self.get_unchecked(pos) })
         }
     }
 
