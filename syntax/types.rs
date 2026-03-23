@@ -334,8 +334,6 @@ impl<'a> Types<'a> {
             Type::Ident(named_type) => {
                 let ident = &named_type.rust;
                 self.structs.contains_key(ident)
-                    || self.enums.contains_key(ident)
-                    || self.aliases.contains_key(ident)
             }
             Type::CxxVector(_) => false,
             // No other type can appear as the inner type of CxxVector,
